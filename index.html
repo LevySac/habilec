@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffcc00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Habilec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Habilitation électrique : entraînement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach for a 15-year-old: direct, encouraging, never childish; facts exact.
+   IDEA: the yellow-and-black site safety panel and the lockout padlock tag of a real switchboard.
+   PICTURE: the working trainer itself, plus a drawn zone diagram around a bare live conductor.
+   COLOUR and TYPE: safety yellow field, black ink, electric blue accent; Barlow Condensed signage + Barlow.
+   LAYOUT: yellow band with title and progress meter, tab row, one calm working column up to 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#5b5b5b,#a9a9a6);--card:light-dark(#f4f4f1,#1d1d21);--line:light-dark(#dcdcd6,#34343a);--y:#ffcc00;--yi:#141414;--b:light-dark(#1450e6,#7aa2ff);--ok:light-dark(#137a3a,#5ad38a);--ko:light-dark(#c62828,#ff7b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:30px;font-weight:800}h3{font-size:21px;font-weight:600}
+.top{background:var(--y);color:var(--yi);padding:calc(clamp(22px,4vw,44px) + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left));background-image:repeating-linear-gradient(135deg,#141414 0 14px,transparent 14px 28px);background-size:100% 10px;background-repeat:no-repeat;background-position:bottom}
+.top .in{max-width:860px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-bottom:28px}
+.top p{margin:0;font-size:17px;max-width:46ch}
+.meter{background:#141414;color:#ffcc00;border-radius:14px;padding:12px 16px;min-width:190px;font-family:"Barlow Condensed";}
+.meter b{font-size:40px;display:block;line-height:1}.meter small{color:#f2f2f0;font:600 13px Barlow}
+.bar{height:8px;background:#3a3a3a;border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#ffcc00;width:0;transition:width .5s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px) 8px}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{max-width:860px;margin:auto;padding:28px max(5vw,16px) calc(60px + env(safe-area-inset-bottom))}
+section{display:none}section.on{display:block}
+.lead{color:var(--mut);margin:0 0 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button.p{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts button{text-align:left;border-width:1px;border-color:var(--line);background:var(--bg);font-weight:400}
+.opts button.good{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.bad{border:2px solid var(--ko);background:color-mix(in srgb,var(--ko) 12%,var(--bg))}
+.fb{border-left:4px solid var(--b);padding:8px 14px;margin:0 0 16px;background:var(--bg);border-radius:0 10px 10px 0}
+.tag{display:inline-block;font:600 13px Barlow;padding:2px 10px;border-radius:20px;background:var(--y);color:#141414;margin-bottom:10px}
+.q{font-size:20px;font-weight:600;margin:0}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.flash .f{font:800 clamp(28px,5vw,40px)/1.1 "Barlow Condensed"}.flash .bk{font-size:18px}
+.flash.back{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{border-width:1px;border-color:var(--line);background:var(--bg)}
+.ord{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.ord li{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px}
+.ord li b{font:800 22px "Barlow Condensed";width:1.4em;color:var(--b)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badges span{font:600 13px Barlow;padding:4px 10px;border-radius:20px;border:1px solid var(--line)}.badges span.won{background:var(--y);color:#141414;border-color:var(--y)}
+.note{font-size:13px;color:var(--mut)}
+.big{font:800 clamp(44px,9vw,72px)/1 "Barlow Condensed"}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){.top .in{grid-template-columns:1fr}.meter{min-width:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="in">
+<div><h1>Habilitation électrique : l'entraînement</h1><p>Fiches, quiz, cas pratiques et mini-jeux pour réviser les niveaux B0, B1V, B2V, BR et BC, selon la norme NF C 18-510.</p></div>
+<div class="meter" aria-live="polite"><small>Ton niveau</small><b id="lvl">Apprenti</b><small id="xp">0 XP</small><div class="bar"><i id="xpbar"></i></div></div>
+</div></header>
+<nav><div class="in scroll" id="tabs">
+<a href="#fiches">Fiches</a><a href="#quiz">Quiz</a><a href="#cas">Que fais-tu ?</a><a href="#ordre">Dans l'ordre</a><a href="#zones">Zones</a><a href="#memo">Mémo</a><a href="#progres">Progrès</a>
+</div></nav>
+<main>
+<section id="fiches"><h2>Fiches à retourner</h2><p class="lead">Lis la question, essaie de répondre dans ta tête, puis touche la carte pour voir la réponse. Les cartes « À revoir » reviennent plus tard.</p>
+<div class="chips" id="fcat"></div>
+<div class="box flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"></div>
+<div class="row" style="margin-top:14px;justify-content:space-between"><span class="note" id="fleft"></span><div class="row"><button id="fno">À revoir</button><button class="p" id="fyes">Je savais</button></div></div>
+</section>
+
+<section id="quiz"><h2>Quiz éclair</h2><p class="lead">10 questions tirées au hasard. +10 XP par bonne réponse, et chaque réponse est expliquée.</p><div class="box" id="qz"></div></section>
+
+<section id="cas"><h2>Que fais-tu ?</h2><p class="lead">Des situations d'atelier ou de chantier. Choisis le bon réflexe. +15 XP par bonne réponse.</p><div class="box" id="cs"></div></section>
+
+<section id="ordre"><h2>Remets dans l'ordre</h2><p class="lead">Touche les étapes dans le bon ordre. Une erreur et tu recommences l'étape.</p><div class="chips" id="ocat"></div><div class="box" id="og"></div></section>
+
+<section id="zones"><h2>Les zones d'environnement</h2><p class="lead">Autour d'une pièce nue sous tension en basse tension (BT). Ensuite, joue : la personne a-t-elle le droit d'aller là ?</p>
+<div class="box"><div class="fig" id="zfig"><svg id="zsvg" role="img" aria-label="Schéma des zones autour d'une pièce nue sous tension BT"></svg></div>
+<p class="note">Schéma simplifié pour la BT. Zone 4 : voisinage renforcé BT, de 0 à 0,30 m (en BT, la DLVR est confondue avec la DMA). Zone 1 : voisinage simple, jusqu'à la DLVS (3 m en BT). Zone 0 : zone d'investigation, au-delà. Zones 2 et 3 : seulement en haute tension.</p></div>
+<h3 style="margin-top:26px">Mini-jeu : accès autorisé ?</h3><div class="box" id="zg"></div></section>
+
+<section id="memo"><h2>Le mémo à connaître par cœur</h2>
+<div class="grid2">
+<div><h3>Domaines de tension</h3><table class="stack"><thead><tr><th>Domaine</th><th>Alternatif</th><th>Continu</th></tr></thead><tbody>
+<tr><td>TBT</td><td>≤ 50 V</td><td>≤ 120 V</td></tr><tr><td>BT</td><td>50 V à 1 000 V</td><td>120 V à 1 500 V</td></tr><tr><td>HTA</td><td>1 000 V à 50 000 V</td><td>1 500 V à 75 000 V</td></tr><tr><td>HTB</td><td>&gt; 50 000 V</td><td>&gt; 75 000 V</td></tr></tbody></table></div>
+<div><h3>Lire un symbole : B1V</h3><table><tbody>
+<tr><td><b>1er</b></td><td>B = BT et TBT · H = haute tension</td></tr>
+<tr><td><b>2e</b></td><td>0 non électricien · 1 exécutant · 2 chargé de travaux · C consignation · R intervention BT générale · S intervention BT élémentaire · E opérations spécifiques · P photovoltaïque</td></tr>
+<tr><td><b>3e</b></td><td>V voisinage · T sous tension · N nettoyage sous tension · X spéciale</td></tr>
+<tr><td><b>Attribut</b></td><td>Pour BE/HE : Essai, Vérification, Mesurage ou Manœuvre</td></tr></tbody></table></div>
+<div><h3>Qui fait quoi</h3><table><tbody>
+<tr><td><b>B0 / H0V</b></td><td>Travaux non électriques (peinture, ménage, maçonnerie…) dans un environnement électrique</td></tr>
+<tr><td><b>B1V</b></td><td>Exécutant : fait des travaux électriques sous les ordres d'un chargé de travaux, y compris au voisinage</td></tr>
+<tr><td><b>B2V</b></td><td>Chargé de travaux : dirige les travaux et la sécurité de son équipe</td></tr>
+<tr><td><b>BR</b></td><td>Intervention BT générale : dépannage, entretien, raccordement (max 1 000 V et 63 A en alternatif)</td></tr>
+<tr><td><b>BS</b></td><td>Intervention élémentaire : remplacer une prise, un fusible… (max 400 V et 32 A), hors tension et sans voisinage</td></tr>
+<tr><td><b>BC</b></td><td>Chargé de consignation : consigne l'installation</td></tr></tbody></table></div>
+<div><h3>Consignation en BT</h3><ol><li><b>Séparer</b> l'installation de toute source</li><li><b>Condamner</b> l'organe de séparation en position ouverte (cadenas + pancarte)</li><li><b>Identifier</b> l'ouvrage sur le lieu de travail</li><li><b>Vérifier l'absence de tension</b> (VAT), avec un VAT testé avant et après</li><li><b>Mettre à la terre et en court-circuit</b> (en BT : s'il y a risque de tension induite, de réalimentation, ou sur ligne aérienne)</li></ol>
+<h3>En cas d'accident : PAS</h3><ol><li><b>Protéger</b> : couper le courant, sans toucher la victime</li><li><b>Alerter</b> : 15 (SAMU), 18 (pompiers) ou 112</li><li><b>Secourir</b> : gestes de secours si tu es formé (SST)</li></ol></div>
+<div><h3>Effets du courant (seuils indicatifs, alternatif 50 Hz)</h3><table><tbody><tr><td>0,5 mA</td><td>Seuil de perception</td></tr><tr><td>10 mA</td><td>Contraction : on ne peut plus lâcher</td></tr><tr><td>30 mA</td><td>Paralysie respiratoire (d'où les différentiels 30 mA)</td></tr><tr><td>75 mA</td><td>Fibrillation cardiaque</td></tr><tr><td>1 A</td><td>Arrêt du cœur</td></tr></tbody></table>
+<p class="note">Tension limite conventionnelle de sécurité : 50 V alternatif en local sec, 25 V en local mouillé.</p></div>
+<div><h3>Équipements de protection</h3><ul><li><b>Gants isolants</b> adaptés à la tension (classe 0 en BT), vérifiés par gonflage avant chaque usage</li><li><b>Écran facial</b> anti-UV contre l'arc électrique</li><li><b>Casque</b> isolant et <b>vêtements</b> sans parties métalliques, non propagateurs de flamme</li><li><b>Tapis ou tabouret isolant</b>, <b>VAT</b>, cadenas et pancartes de consignation, balisage (nappe, banderole)</li></ul>
+<h3>Incendie d'origine électrique</h3><p>Couper le courant si possible, alerter, utiliser un extincteur <b>CO₂</b> (ou poudre). Jamais d'eau en jet sur une installation sous tension.</p></div>
+</div>
+<p class="note">Sources : norme NF C 18-510 et brochure INRS ED 6127 « L'habilitation électrique ». Les valeurs de ce mémo sont celles qu'on enseigne en formation ; en cas de doute, c'est le cours du professeur qui fait foi.</p>
+</section>
+
+<section id="progres"><h2>Ta progression</h2><div class="box"><div class="big" id="pxp">0 XP</div><p id="pstat" class="lead" style="margin-top:8px"></p><h3>Badges</h3><div class="badges" id="pbad"></div>
+<div class="row" style="margin-top:20px"><button id="reset">Remettre à zéro</button><span class="note" id="rconf"></span></div></div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const CARDS=[
+["Symboles","Que veut dire le « B » dans B1V ?","Basse tension et très basse tension (H = haute tension)."],
+["Symboles","Que veut dire le « 1 » dans B1V ?","Exécutant d'opérations d'ordre électrique."],
+["Symboles","Que veut dire le « V » dans B1V ?","Travaux au voisinage de pièces nues sous tension."],
+["Symboles","Que veut dire le « 2 » dans B2V ?","Chargé de travaux : il dirige et assure la sécurité de l'équipe."],
+["Symboles","Que fait un BR ?","Interventions BT générales : dépannage, entretien, raccordement, mesurage (max 1 000 V, 63 A en alternatif)."],
+["Symboles","Que fait un BC ?","Il consigne une installation électrique (chargé de consignation)."],
+["Symboles","Que fait un BS ?","Interventions élémentaires (remplacer un fusible, une prise…) hors tension et sans voisinage, max 400 V et 32 A."],
+["Symboles","À qui s'adresse B0 / H0V ?","Aux non-électriciens qui font des travaux non électriques dans un environnement électrique."],
+["Symboles","Quels attributs peut avoir un BE ?","Essai, Vérification, Mesurage ou Manœuvre."],
+["Tension","Limites du domaine BT en alternatif ?","Plus de 50 V et jusqu'à 1 000 V."],
+["Tension","Limites du domaine BT en continu ?","Plus de 120 V et jusqu'à 1 500 V."],
+["Tension","Limite haute de la TBT ?","50 V en alternatif, 120 V en continu."],
+["Tension","Où commence la HTB en alternatif ?","Au-dessus de 50 000 V (50 kV)."],
+["Zones","Qu'est-ce que la zone 4 ?","La zone de voisinage renforcé BT : de 0 à 0,30 m d'une pièce nue sous tension BT."],
+["Zones","Qu'est-ce que la zone 1 ?","La zone de voisinage simple, jusqu'à la DLVS (3 m en BT)."],
+["Zones","Que signifie DMA ?","Distance minimale d'approche. En BT, elle se confond avec la DLVR."],
+["Zones","Que signifie DLVS ?","Distance limite de voisinage simple."],
+["Zones","Quand y a-t-il « voisinage » ?","Seulement s'il y a des pièces nues sous tension accessibles."],
+["Consignation","Les 5 étapes de la consignation BT ?","Séparer, condamner, identifier, vérifier l'absence de tension (VAT), mettre à la terre et en court-circuit (si nécessaire)."],
+["Consignation","Que signifie VAT ?","Vérification d'absence de tension (et aussi le nom de l'appareil qui la fait)."],
+["Consignation","Pourquoi tester le VAT avant et après ?","Pour être sûr que l'appareil fonctionne : un VAT en panne afficherait « pas de tension » à tort."],
+["Secours","Les 3 étapes en cas d'accident ?","Protéger, Alerter, Secourir (PAS)."],
+["Secours","Numéros d'urgence ?","15 SAMU, 18 pompiers, 112 numéro européen."],
+["Secours","Quel extincteur sur un feu électrique ?","CO₂ (ou poudre). Pas d'eau en jet sur une installation sous tension."],
+["Corps","À partir de quelle intensité risque-t-on la paralysie respiratoire ?","Environ 30 mA (d'où les disjoncteurs différentiels 30 mA)."],
+["Corps","Que se passe-t-il vers 10 mA ?","Contraction musculaire : on ne peut plus lâcher la pièce."],
+["Corps","Tension limite de sécurité en local sec ? mouillé ?","50 V en alternatif en local sec, 25 V en local mouillé."],
+["EPI","Comment vérifier des gants isolants ?","Contrôle visuel et test de gonflage avant chaque utilisation."],
+["EPI","À quoi sert l'écran facial ?","À protéger le visage et les yeux de l'arc électrique (UV, projections)."],
+["Titre","Qui délivre le titre d'habilitation ?","L'employeur (au lycée : le chef d'établissement), après une formation. Il est signé par lui et par le titulaire."],
+];
+
+const QUIZ=[
+["Dans « B2V », que signifie le chiffre 2 ?",["Exécutant","Chargé de travaux","Chargé de consignation","Deuxième année de formation"],1,"Le 2 désigne le chargé de travaux. Le 1 désigne l'exécutant."],
+["Une tension de 230 V alternatif appartient au domaine…",["TBT","BT","HTA","HTB"],1,"La BT va de plus de 50 V à 1 000 V en alternatif."],
+["Une tension de 48 V continu appartient au domaine…",["TBT","BT","HTA","Aucun"],0,"En continu, la TBT va jusqu'à 120 V."],
+["Une tension de 20 000 V alternatif appartient au domaine…",["BT","HTA","HTB","TBT"],1,"La HTA va de plus de 1 000 V à 50 000 V en alternatif."],
+["Quelle est la première étape de la consignation ?",["Vérifier l'absence de tension","Condamner","Séparer","Identifier"],2,"On commence toujours par séparer l'installation de ses sources d'énergie."],
+["Quelle étape vient juste avant la mise à la terre et en court-circuit ?",["Séparer","Vérifier l'absence de tension","Condamner","Identifier"],1,"On ne met à la terre qu'après avoir vérifié qu'il n'y a plus de tension."],
+["Condamner un sectionneur, c'est…",["Le casser pour qu'il ne serve plus","Le bloquer en position ouverte et le signaler","Le mettre en position fermée","Le retirer du tableau"],1,"On bloque l'organe de séparation ouvert (cadenas) et on pose une pancarte."],
+["Quelle est la zone 4 ?",["Zone d'investigation","Voisinage simple","Voisinage renforcé BT","Travaux sous tension HT"],2,"La zone 4 est la zone de voisinage renforcé BT, la plus proche des pièces nues sous tension BT."],
+["Un titulaire B0 peut-il entrer en zone 4 ?",["Oui","Non","Oui, s'il a des gants","Oui, si c'est rapide"],1,"B0 n'autorise pas le voisinage renforcé. Il faut un symbole avec V (ou BR, BC…)."],
+["Que veut dire « V » dans B1V ?",["Vérification","Voisinage","Ventilation","Validé"],1,"V = travaux au voisinage de pièces nues sous tension."],
+["Quel titulaire peut changer un fusible hors tension sans voisinage, sur un circuit 230 V 16 A ?",["BS","B0","H0V","Personne"],0,"C'est une intervention élémentaire : BS (max 400 V, 32 A)."],
+["Le BR peut intervenir jusqu'à…",["50 V","400 V et 32 A","1 000 V et 63 A","50 000 V"],2,"BR : interventions BT générales, max 1 000 V et 63 A en alternatif."],
+["Vers quelle intensité le courant peut-il bloquer la respiration ?",["0,5 mA","30 mA","1 µA","5 A au minimum"],1,"Vers 30 mA. C'est pour ça que les différentiels de protection des personnes sont à 30 mA."],
+["À partir d'environ 10 mA…",["On ne sent rien","On ne peut plus lâcher la pièce","Le cœur s'arrête toujours","La peau devient isolante"],1,"C'est le seuil de non-lâcher : les muscles se contractent."],
+["Quel est le bon ordre en cas d'accident ?",["Secourir, alerter, protéger","Alerter, secourir, protéger","Protéger, alerter, secourir","Protéger, secourir, alerter"],2,"PAS : Protéger, Alerter, Secourir."],
+["Quel extincteur utiliser sur une armoire électrique en feu ?",["Eau pulvérisée en jet","CO₂","Sable mouillé","Aucun, on souffle"],1,"Le CO₂ n'abîme pas le matériel et ne conduit pas le courant."],
+["Le VAT doit être testé…",["Jamais, il est garanti","Seulement après","Avant et après la vérification","Une fois par an"],2,"Avant et après, pour être sûr qu'il fonctionnait pendant la mesure."],
+["Qui délivre le titre d'habilitation ?",["L'organisme de formation","L'employeur","L'élève lui-même","La mairie"],1,"C'est l'employeur (au lycée, le chef d'établissement) qui le délivre, après formation."],
+["Avant d'utiliser des gants isolants, il faut…",["Les mouiller","Les vérifier (visuel + gonflage)","Les retourner","Mettre des bagues par-dessus"],1,"Un gant percé ne protège plus : on le vérifie à chaque fois."],
+["La tension limite de sécurité en local mouillé est de…",["12 V","25 V","50 V","230 V"],1,"25 V en alternatif en local mouillé, 50 V en local sec."],
+["« Voisinage » signifie qu'il y a…",["Un collègue à côté","Des pièces nues sous tension proches","Un tableau fermé à clé","Un local humide"],1,"Le voisinage n'existe qu'en présence de pièces nues sous tension."],
+["Qui peut consigner une installation ?",["Un B0","Un BC","N'importe qui avec un cadenas","Un H0V"],1,"La consignation est le rôle du chargé de consignation, symbole BC."],
+["L'habilitation permet-elle de travailler de sa propre initiative ?",["Oui, elle suffit","Non, il faut aussi être désigné par l'employeur","Oui si on a 18 ans","Oui si on a un VAT"],1,"L'habilitation n'autorise pas, à elle seule, à faire des opérations de son propre chef."],
+["Quel attribut ne fait PAS partie de ceux du BE ?",["Essai","Mesurage","Manœuvre","Consignation"],3,"La consignation, c'est le symbole C (BC). Les attributs BE : essai, vérification, mesurage, manœuvre."],
+["Que signifie le « H » dans H0V ?",["Habilité","Haute tension","Humide","Hors tension"],1,"H = domaine de la haute tension."],
+];
+
+const CASES=[
+["Tu repeins un local où se trouve un tableau électrique ouvert avec des bornes nues sous tension. Tu es B0.",["Tu peins tranquillement autour du tableau","Tu demandes que le tableau soit fermé, protégé ou consigné avant de commencer","Tu mets des gants de ménage et tu continues","Tu débranches toi-même le tableau"],1,"En B0, tu ne dois pas entrer dans la zone de voisinage renforcé. On fait d'abord supprimer le risque (fermeture, écran, consignation)."],
+["Un camarade reste « collé » à un câble dénudé et tremble.",["Tu le tires par le bras","Tu coupes le courant au disjoncteur, puis tu alertes","Tu lui jettes de l'eau","Tu attends qu'il lâche"],1,"Protéger d'abord : couper le courant sans toucher la victime. Sinon tu deviens la deuxième victime. Puis alerter (15, 18 ou 112)."],
+["Ton VAT affiche « pas de tension » sur le circuit, mais tu ne l'as pas testé avant.",["Tu commences, l'écran est clair","Tu testes le VAT sur une source connue, tu refais la mesure, puis tu le testes encore","Tu touches le fil du dos de la main","Tu demandes à un ami s'il pense que c'est coupé"],1,"Un VAT défectueux peut mentir. Test avant / mesure / test après."],
+["Un disjoncteur saute dans l'atelier. Ton professeur ne t'a rien demandé.",["Tu le réarmes, tu es habilité","Tu préviens le professeur","Tu ouvres le tableau pour chercher la panne","Tu changes le disjoncteur"],1,"L'habilitation ne suffit pas : il faut être désigné pour l'opération par le responsable."],
+["Tu vois un petit feu qui démarre dans une armoire électrique.",["Tu prends l'extincteur à eau","Tu donnes l'alerte, tu coupes le courant si possible, tu utilises un extincteur CO₂ si tu es formé","Tu ouvres la porte de l'armoire pour aérer","Tu continues ton TP"],1,"Alerte, coupure, puis CO₂. Jamais d'eau en jet sur une installation sous tension."],
+["Tu dois consigner un départ moteur. Tu as ouvert et cadenassé le sectionneur.",["Tu commences les travaux","Tu identifies l'ouvrage sur place et tu vérifies l'absence de tension","Tu mets à la terre tout de suite","Tu enlèves le cadenas pour gagner du temps"],1,"Après séparation et condamnation, il reste : identifier, VAT, puis mise à la terre et en court-circuit si nécessaire."],
+["Un de tes gants isolants perd de l'air au test de gonflage.",["Tu le portes quand même, c'est minuscule","Tu le mets de côté et tu en prends une paire en bon état","Tu mets du scotch","Tu travailles avec un seul gant"],1,"Un gant percé ne protège plus. On le retire du service."],
+["Tu travailles sur une prise 230 V hors tension (consignée). Ton titre est B1V.",["Tu y vas seul, sans personne","Tu travailles sous la direction du chargé de travaux qui t'a donné les consignes","Tu consignes une autre armoire en passant","Tu décides toi-même de remettre sous tension à la fin"],1,"Un exécutant B1V travaille sous les ordres d'un chargé de travaux. La remise sous tension n'est pas de son initiative."],
+["Pendant le TP, ta main doit passer à 10 cm d'une borne nue sous tension BT.",["C'est la zone 1, rien de spécial","C'est la zone 4 (moins de 0,30 m) : il faut l'habilitation V et des protections (gants, écran, nappe isolante)","C'est la zone 0, pas de risque","Il suffit d'aller vite"],1,"Moins de 0,30 m d'une pièce nue BT : voisinage renforcé, zone 4."],
+];
+
+const ORD={
+"Consignation BT":["Séparer l'installation de ses sources","Condamner en position ouverte (cadenas + pancarte)","Identifier l'ouvrage sur le lieu de travail","Vérifier l'absence de tension (VAT)","Mettre à la terre et en court-circuit"],
+"Accident électrique":["Protéger : couper le courant sans toucher la victime","Alerter : 15, 18 ou 112","Secourir : gestes de premiers secours"],
+"Utiliser un VAT":["Vérifier le bon état de l'appareil et des cordons","Tester le VAT sur une source sous tension connue","Mesurer sur l'ouvrage, entre tous les conducteurs","Retester le VAT sur la source connue"],
+"Domaines de tension (du plus bas)":["TBT","BT","HTA","HTB"],
+};
+
+// ---------- state
+let S={xp:0,q:0,qok:0,c:0,cok:0,o:0,z:0,zok:0,known:[]};
+try{const v=JSON.parse(localStorage.getItem('habilec'));if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('habilec',JSON.stringify(S))}catch(e){}};
+const LV=[[0,"Apprenti"],[100,"Exécutant"],[300,"Électricien"],[600,"Chargé de travaux"],[1000,"Expert sécurité"]];
+const BADGES=[["Premier pas",s=>s.xp>0],["10 fiches sues",s=>s.known.length>=10],["Toutes les fiches",s=>s.known.length>=CARDS.length],["Quiz parfait",s=>s.perfect],["Bon réflexe ×5",s=>s.cok>=5],["Pro de la consignation",s=>s.o>=1],["Maître des zones",s=>s.zok>=10],["500 XP",s=>s.xp>=500]];
+function render(){
+  let cur=LV[0],nx=null;for(let i=0;i<LV.length;i++){if(S.xp>=LV[i][0]){cur=LV[i];nx=LV[i+1]||null}}
+  $('#lvl').textContent=cur[1];$('#xp').textContent=S.xp+' XP'+(nx?' · prochain niveau à '+nx[0]:' · niveau max');
+  $('#xpbar').style.width=(nx?Math.round((S.xp-cur[0])/(nx[0]-cur[0])*100):100)+'%';
+  $('#pxp').textContent=S.xp+' XP';
+  $('#pstat').textContent=`Quiz : ${S.qok}/${S.q} bonnes réponses · Cas pratiques : ${S.cok}/${S.c} · Fiches sues : ${S.known.length}/${CARDS.length} · Zones : ${S.zok}/${S.z}`;
+  $('#pbad').innerHTML=BADGES.map(b=>`<span class="${b[1](S)?'won':''}">${b[1](S)?'★ ':''}${esc(b[0])}</span>`).join('');
+}
+const gain=n=>{S.xp+=n;save();render()};
+
+// ---------- tabs
+const ids=['fiches','quiz','cas','ordre','zones','memo','progres'];
+function route(){const h=location.hash.slice(1);const id=ids.includes(h)?h:'fiches';
+  ids.forEach(i=>document.getElementById(i).classList.toggle('on',i===id));
+  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(id==='zones')drawZ();}
+addEventListener('hashchange',route);
+
+// ---------- flashcards
+const cats=['Toutes',...new Set(CARDS.map(c=>c[0]))];let fc='Toutes',pile=[],flip=false;
+$('#fcat').innerHTML=cats.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
+function newPile(){pile=shuf(CARDS.map((c,i)=>i).filter(i=>fc==='Toutes'||CARDS[i][0]===fc));flip=false;showCard()}
+function showCard(){const el=$('#card');document.querySelectorAll('#fcat button').forEach(b=>b.classList.toggle('p',b.dataset.c===fc));
+  if(!pile.length){el.classList.remove('back');el.innerHTML='<div class="f">Bravo !</div><p>Tu as fait le tour de ce paquet. Choisis un thème ou recommence.</p>';$('#fleft').textContent='';$('#fyes').disabled=$('#fno').disabled=true;return}
+  $('#fyes').disabled=$('#fno').disabled=false;const c=CARDS[pile[0]];el.classList.toggle('back',flip);
+  el.innerHTML=flip?`<span class="tag" style="align-self:center">${esc(c[0])}</span><p class="bk">${esc(c[2])}</p>`:`<span class="tag" style="align-self:center">${esc(c[0])}</span><div class="f">${esc(c[1])}</div><p class="note">Touche pour retourner</p>`;
+  $('#fleft').textContent=pile.length+' carte'+(pile.length>1?'s':'')+' restante'+(pile.length>1?'s':'');}
+$('#fcat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.c;newPile()});
+const doFlip=()=>{if(pile.length){flip=!flip;showCard()}};
+$('#card').addEventListener('click',doFlip);$('#card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();doFlip()}});
+$('#fyes').addEventListener('click',()=>{const i=pile.shift();if(!S.known.includes(i)){S.known.push(i);gain(5)}flip=false;showCard()});
+$('#fno').addEventListener('click',()=>{const i=pile.shift();pile.splice(Math.min(3,pile.length),0,i);flip=false;showCard()});
+
+// ---------- generic MCQ runner
+function mcq(root,bank,n,pts,kind){
+  let set=shuf(bank).slice(0,n),k=0,ok=0,miss=[];
+  function q(){if(k>=set.length)return end();const [t,a,c,e]=set[k];const ord=shuf(a.map((x,i)=>i));
+    root.innerHTML=`<span class="tag">${kind} ${k+1} / ${set.length}</span><p class="q">${esc(t)}</p><div class="opts">${ord.map(i=>`<button data-i="${i}">${esc(a[i])}</button>`).join('')}</div><div id="fbk"></div>`;
+    root.querySelector('.opts').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,good=i===c;
+      root.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===c)x.classList.add('good')});if(!good)b.classList.add('bad');
+      if(kind==='Question'){S.q++;if(good)S.qok++}else{S.c++;if(good)S.cok++}
+      if(good){ok++;gain(pts)}else{miss.push(set[k]);save();render()}
+      root.querySelector('#fbk').innerHTML=`<p class="fb"><b>${good?'Exact !':'Pas tout à fait.'}</b> ${esc(e)}</p><button class="p" id="nx">${k+1<set.length?'Suivante':'Voir mon score'}</button>`;
+      root.querySelector('#nx').focus();root.querySelector('#nx').addEventListener('click',()=>{k++;q()});});}
+  function end(){if(kind==='Question'&&ok===set.length){S.perfect=true;save();render()}
+    root.innerHTML=`<div class="big">${ok} / ${set.length}</div><p>${ok===set.length?'Sans faute, impressionnant !':ok>=set.length*0.7?'Très bien, encore un petit effort.':'Relis le mémo et retente ta chance.'}</p>`+
+    (miss.length?`<h3>À retenir</h3><ul>${miss.map(m=>`<li><b>${esc(m[0])}</b><br>${esc(m[1][m[2]])}</li>`).join('')}</ul>`:'')+`<button class="p" id="again">Nouvelle série</button>`;
+    root.querySelector('#again').addEventListener('click',()=>mcq(root,bank,n,pts,kind));}
+  q();}
+mcq($('#qz'),QUIZ,10,10,'Question');
+mcq($('#cs'),CASES,CASES.length,15,'Situation');
+
+// ---------- ordering game
+let oc=Object.keys(ORD)[0];
+$('#ocat').innerHTML=Object.keys(ORD).map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('#ocat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){oc=b.dataset.c;ord()}});
+function ord(){document.querySelectorAll('#ocat button').forEach(b=>b.classList.toggle('p',b.dataset.c===oc));
+  const steps=ORD[oc],root=$('#og');let done=[],errs=0;const mix=shuf(steps.map((s,i)=>i));
+  function r(msg){root.innerHTML=`<h3>${esc(oc)}</h3><ol class="ord">${done.map(i=>`<li><b>${done.indexOf(i)+1}</b>${esc(steps[i])}</li>`).join('')}</ol>`+
+    (done.length<steps.length?`<p class="note">Étape ${done.length+1} : laquelle ?</p><div class="opts">${mix.filter(i=>!done.includes(i)).map(i=>`<button data-i="${i}">${esc(steps[i])}</button>`).join('')}</div>`:`<p class="fb"><b>Parfait !</b> ${errs?errs+' erreur'+(errs>1?'s':'')+' en route.':'Sans aucune erreur.'}</p><button class="p" id="oa">Rejouer</button>`)+(msg?`<p class="fb" style="border-color:var(--ko)">${esc(msg)}</p>`:'');
+    const o=root.querySelector('.opts');if(o)o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+      if(i===done.length){done.push(i);if(done.length===steps.length){S.o++;gain(errs?10:20)}r()}else{errs++;r('Non, ce n\'est pas encore cette étape. Réfléchis : que faut-il faire juste après « '+(done.length?steps[done.length-1]:'le début')+' » ?')}});
+    const a=root.querySelector('#oa');if(a)a.addEventListener('click',ord);}
+  r();}
+ord();
+
+// ---------- zones figure
+const zs=$('#zsvg');
+function drawZ(){const W=zs.clientWidth,H=zs.clientHeight;if(!W)return;const cx=Math.min(W*0.18,120),cy=H/2,narrow=W<520;
+  const r4=Math.max(46,W*0.09),r1=W*0.62,ink=getComputedStyle(document.body).color;
+  zs.innerHTML=`<defs><pattern id="hz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffcc00"/></pattern></defs>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="none"/>
+  <circle cx="${cx}" cy="${cy}" r="${r1}" fill="#1450e6" fill-opacity=".10" stroke="#1450e6" stroke-dasharray="6 5"/>
+  <circle cx="${cx}" cy="${cy}" r="${r4}" fill="url(#hz)" fill-opacity=".9" stroke="#141414" stroke-width="2"/>
+  <rect x="${cx-10}" y="${cy-26}" width="20" height="52" rx="4" fill="#c62828"/><path d="M${cx-4} ${cy-12} l8 0 l-6 10 l7 0 l-11 16 l3 -11 l-6 0z" fill="#fff"/>
+  <line x1="${cx}" y1="${cy+r4+22}" x2="${cx+r4}" y2="${cy+r4+22}" stroke="${ink}"/><text x="${cx+r4/2}" y="${cy+r4+40}" text-anchor="middle" font-size="13" fill="${ink}">0,30 m</text>
+  <text x="${cx+r4+10}" y="${cy-8}" font-size="15" font-weight="600" fill="${ink}">Zone 4</text><text x="${cx+r4+10}" y="${cy+10}" font-size="13" fill="${ink}">${narrow?'renforcé BT':'voisinage renforcé BT'}</text>
+  <text x="${cx+r1*0.55}" y="${cy-H*0.30}" font-size="15" font-weight="600" fill="${ink}">Zone 1</text><text x="${cx+r1*0.55}" y="${cy-H*0.30+18}" font-size="13" fill="${ink}">${narrow?'voisinage simple':'voisinage simple, jusqu\'à la DLVS (3 m)'}</text>
+  <text x="${Math.min(W-10,cx+r1+14)}" y="${H-18}" text-anchor="end" font-size="15" font-weight="600" fill="${ink}">Zone 0</text><text x="${Math.min(W-10,cx+r1+14)}" y="${H-4}" text-anchor="end" font-size="13" fill="${ink}">investigation</text>
+  <text x="${cx}" y="${cy-r4-10}" text-anchor="middle" font-size="12" fill="${ink}">${narrow?'':'pièce nue sous tension'}</text>`;}
+const ro=new ResizeObserver(drawZ);ro.observe(zs);
+
+// ---------- zone game
+const WHO=[["B0",[0,1]],["B1",[0,1]],["B1V",[0,1,4]],["B2V",[0,1,4]],["BR",[0,1,4]],["BC",[0,1,4]],["BS",[0,1]],["H0V",[0,1]]];
+const POS=[[0.10,4],[0.20,4],[0.25,4],[0.50,1],[1.20,1],[2.50,1],[5,0],[8,0]];
+function zq(){const w=WHO[Math.floor(Math.random()*WHO.length)],p=POS[Math.floor(Math.random()*POS.length)],yes=w[1].includes(p[1]);
+  const root=$('#zg');root.innerHTML=`<span class="tag">Accès ?</span><p class="q">Une personne habilitée <b>${w[0]}</b> doit travailler à <b>${String(p[0]).replace('.',',')} m</b> d'une pièce nue sous tension BT. A-t-elle le droit d'y être ?</p><div class="row" style="margin:16px 0"><button data-a="1">Oui</button><button data-a="0">Non</button></div><div id="zf"></div>`;
+  root.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const good=(b.dataset.a==='1')===yes;S.z++;if(good){S.zok++;gain(5)}else{save();render()}
+    root.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);b.classList.add(good?'p':'');
+    const why=p[1]===4?`À ${String(p[0]).replace('.',',')} m, on est en zone 4 (voisinage renforcé BT). ${yes?w[0]+' y est autorisé.':w[0]+' ne l\'autorise pas : il faut un symbole avec V, ou BR, BC (ou d\'autres comme BE, BP selon le cas).'}`:p[1]===1?`À ${String(p[0]).replace('.',',')} m, on est en zone 1 (voisinage simple) : ouverte à toutes les habilitations.`:`À ${String(p[0]).replace('.',',')} m, on est au-delà de la DLVS (3 m) : zone 0, pas d'habilitation nécessaire pour y accéder.`;
+    root.querySelector('#zf').innerHTML=`<p class="fb"><b>${good?'Bonne réponse !':'Raté.'}</b> ${esc(why)}</p><button class="p" id="zn">Suivante</button>`;root.querySelector('#zn').addEventListener('click',zq);}));}
+zq();
+
+$('#reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={xp:0,q:0,qok:0,c:0,cok:0,o:0,z:0,zok:0,known:[]};save();render();e.target.textContent='Remettre à zéro';delete e.target.dataset.sure;$('#rconf').textContent='Progression effacée.'}else{e.target.dataset.sure=1;e.target.textContent='Confirmer l\'effacement';$('#rconf').textContent='Clique encore pour confirmer.'}});
+
+newPile();render();route();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
