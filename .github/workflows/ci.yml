@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Service worker syntax
+        run: node --check sw.js
+      - name: Web manifest is valid JSON
+        run: node -e 'JSON.parse(require("fs").readFileSync("manifest.webmanifest", "utf8"))'
+      - name: Icons referenced by the manifest exist
+        run: node -e 'const m=JSON.parse(require("fs").readFileSync("manifest.webmanifest","utf8"));for(const i of m.icons||[]){if(!require("fs").existsSync(i.src.replace(/^\.?\//,""))){console.error("missing "+i.src);process.exit(1)}}'
+
+  gitleaks:
+    name: Secrets (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Scan the git history
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --no-banner --redact
